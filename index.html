@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunny Acres Pro - Advanced Farm Harvesting Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top HUD -->
+    <header class="hud">
+      <div class="brand">
+        <h1>🌾 Sunny Acres <span class="pro-tag">PRO</span></h1>
+        <div class="badges">
+          <span id="season-badge" class="badge season">🌸 Spring</span>
+          <span id="weather-badge" class="badge">☀️ Sunny</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <span class="stat-label">Day</span>
+          <span id="day-display" class="stat-value">1</span>
+        </div>
+        <div class="stat-box energy-box">
+          <span class="stat-label">Energy</span>
+          <span id="energy-display" class="stat-value">100/100</span>
+          <div class="mini-bar"><div id="energy-bar" class="mini-fill"></div></div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Coins</span>
+          <span id="coins-display" class="stat-value">60g</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Harvested</span>
+          <span id="harvest-display" class="stat-value">0</span>
+        </div>
+        <button id="mute-btn" class="icon-btn" title="Toggle Sound">🔊</button>
+        <button id="reset-btn" class="icon-btn" title="Reset Save">🔄</button>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="game-layout">
+      <!-- Left: Farm Grid & Quest Bar -->
+      <section class="farm-section">
+        <div id="quest-banner" class="quest-banner"></div>
+        <div id="farm-grid" class="farm-grid"></div>
+        <div class="farm-footer">
+          <div id="toast" class="toast hidden"></div>
+          <span class="hint">Tip: Ready crops harvest with any tool. Auto-saves every action!</span>
+        </div>
+      </section>
+
+      <!-- Right: Tabbed Sidebar -->
+      <aside class="toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="tools">🛠️ Farm</button>
+          <button class="tab-btn" data-tab="market">🏪 Market</button>
+          <button class="tab-btn" data-tab="upgrades">⚡ Upgrades</button>
+        </div>
+
+        <!-- Tab: Tools & Seeds -->
+        <div id="tab-tools" class="tab-panel active">
+          <h2>Tools</h2>
+          <div class="tool-buttons">
+            <button class="tool-btn active" data-tool="water">
+              <span class="tool-icon">💧</span>
+              <span class="tool-name">Water Can</span>
+              <span class="tool-meta">-4 ⚡ | 2x</span>
+            </button>
+            <button class="tool-btn" data-tool="fertilize">
+              <span class="tool-icon">🧪</span>
+              <span class="tool-name">Fertilizer</span>
+              <span class="tool-meta">12g | 1.5x Value</span>
+            </button>
+            <button class="tool-btn" data-tool="harvest">
+              <span class="tool-icon">🧺</span>
+              <span class="tool-name">Harvest</span>
+              <span class="tool-meta">Collect</span>
+            </button>
+          </div>
+
+          <h2>Seeds</h2>
+          <div id="seed-buttons" class="tool-buttons"></div>
+        </div>
+
+        <!-- Tab: Barn & Dynamic Market -->
+        <div id="tab-market" class="tab-panel">
+          <div class="panel-header">
+            <h2>Barn Inventory</h2>
+            <button id="sell-all-btn" class="small-btn">Sell All</button>
+          </div>
+          <p class="subtext">Prices fluctuate daily based on market demand & season!</p>
+          <div id="market-list" class="market-list"></div>
+        </div>
+
+        <!-- Tab: Upgrades -->
+        <div id="tab-upgrades" class="tab-panel">
+          <h2>Farm Upgrades</h2>
+          <div id="upgrades-list" class="upgrades-list"></div>
+        </div>
+
+        <button id="next-day-btn" class="next-day-btn">
+          🌙 Sleep (Next Day)
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modular Scripts -->
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="storage.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
